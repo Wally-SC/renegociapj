@@ -1,0 +1,101 @@
+<main class="conteudo" id="conteudo">
+  <div class="cabecalho-pagina">
+    <h1>Acompanhe seus acordos</h1>
+    <p class="cabecalho-pagina__apoio">
+      Parcelas, vencimentos e o que já foi pago em cada renegociação fechada.
+    </p>
+  </div>
+
+  <div aria-live="polite" [attr.aria-busy]="carga.carregando()">
+    @if (carga.carregando()) {
+      <app-esqueleto formato="cartao" [quantidade]="6" />
+    }
+
+    @if (carga.vazio()) {
+      <app-estado-vazio
+        titulo="Nenhum acordo por aqui ainda"
+        texto="Quando você fechar uma renegociação, ela aparece nesta tela com todas as parcelas."
+        acaoRotulo="Ver contratos disponíveis"
+        acaoRota="/contratos"
+      />
+    }
+
+    @if (carga.erro(); as falha) {
+      <app-estado-erro [erro]="falha" (tentarNovamente)="carregar()" />
+    }
+
+    @if (carga.dados(); as acordos) {
+      @if (novo) {
+        <div class="aviso aviso--informativo" role="status">
+          <p>Acordo {{ novo }} registrado. A primeira parcela já esta na lista abaixo.</p>
+        </div>
+      }
+
+      <div class="pilha-larga">
+        @for (acordo of acordos; track acordo.acordoId) {
+          <section class="card pilha" [class.card--novo]="acordo.acordoId === novo">
+            <div class="card__titulo">
+              <h2>Acordo {{ acordo.acordoId }}</h2>
+              <span class="card__rotulo">Contrato {{ acordo.contrato }}</span>
+            </div>
+
+            <dl class="resumo">
+              <div class="resumo__linha">
+                <dt class="resumo__rotulo">Produto</dt>
+                <dd class="resumo__valor">{{ acordo.produto }}</dd>
+              </div>
+              <div class="resumo__linha">
+                <dt class="resumo__rotulo">Condição</dt>
+                <dd class="resumo__valor">
+                  {{ acordo.qtdParcelas }}x com {{ acordo.percentualDesconto }}% de desconto
+                </dd>
+              </div>
+              <div class="resumo__linha">
+                <dt class="resumo__rotulo">Parcelas pagas</dt>
+                <dd class="resumo__valor tabular">
+                  {{ pagas(acordo) }} de {{ acordo.parcelas.length }}
+                </dd>
+              </div>
+              <div class="resumo__linha resumo__linha--total">
+                <dt class="resumo__rotulo">Total do acordo</dt>
+                <dd class="resumo__valor numero">
+                  {{ acordo.valorTotalAcordoCentavos | centavos }}
+                </dd>
+              </div>
+            </dl>
+
+            <div class="tabela-envolto">
+              <table class="tabela">
+                <caption>
+                  Situação de cada parcela deste acordo.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Parcela</th>
+                    <th scope="col">Vencimento</th>
+                    <th scope="col" data-numerico>Valor</th>
+                    <th scope="col">Situação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (parcela of acordo.parcelas; track parcela.numero) {
+                    <tr>
+                      <th scope="row">{{ parcela.numero }}ª</th>
+                      <td>{{ data(parcela) }}</td>
+                      <td class="numero" data-numerico>{{ parcela.valorCentavos | centavos }}</td>
+                      <td>
+                        <span class="etiqueta" [class]="'etiqueta ' + classe(parcela.situacao)">
+                          {{ rotulo(parcela.situacao) }}
+                        </span>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </section>
+        }
+      </div>
+    }
+  </div>
+</main>

@@ -79,7 +79,7 @@ O código é mock: qualquer sequência de 6 dígitos é aceita.
 
 ```json
 {
-  "cnpj": "12345678000190",
+  "cnpj": "12345678000195",
   "codigo": "123456"
 }
 ```
@@ -92,7 +92,7 @@ O código é mock: qualquer sequência de 6 dígitos é aceita.
   "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
   "expiraEmSegundos": 1800,
   "empresa": {
-    "cnpj": "12345678000190",
+    "cnpj": "12345678000195",
     "razaoSocial": "Marmoraria Vale Verde LTDA"
   }
 }
@@ -115,7 +115,7 @@ do token.
 
 ```json
 {
-  "cnpj": "12345678000190",
+  "cnpj": "12345678000195",
   "dividas": [
     {
       "id": "div-001",
@@ -313,7 +313,7 @@ Lista os acordos do CNPJ com a situação de cada parcela.
 
 ```json
 {
-  "cnpj": "12345678000190",
+  "cnpj": "12345678000195",
   "acordos": [
     {
       "acordoId": "ACD-2026-0417",

@@ -1,0 +1,72 @@
+<main class="conteudo" id="conteudo">
+  <div class="cabecalho-pagina">
+    <h1>Seus contratos em aberto</h1>
+    <p class="cabecalho-pagina__apoio">
+      Escolha um contrato para simular desconto e parcelamento. Nada é cobrado nesta etapa.
+    </p>
+  </div>
+
+  <div aria-live="polite" [attr.aria-busy]="carga.carregando()">
+    @if (carga.carregando()) {
+      <app-esqueleto formato="lista" [quantidade]="3" />
+    }
+
+    @if (carga.vazio()) {
+      <app-estado-vazio
+        titulo="Nenhum contrato em aberto"
+        texto="No momento não encontramos contratos disponíveis para renegociar neste CNPJ."
+        acaoRotulo="Ver meus acordos"
+        acaoRota="/acordos"
+      />
+    }
+
+    @if (carga.erro(); as falha) {
+      <app-estado-erro [erro]="falha" (tentarNovamente)="carregar()" />
+    }
+
+    @if (carga.dados(); as dividas) {
+      <div class="aviso aviso--informativo">
+        <p>
+          {{ dividas.length }}
+          {{ dividas.length === 1 ? 'contrato disponivel' : 'contratos disponiveis' }}, somando
+          {{ total() | centavos }}. Escolha um para simular condições.
+        </p>
+      </div>
+
+      <ul class="lista-dividas">
+        @for (divida of dividas; track divida.id) {
+          <li class="divida">
+            <div class="divida__cabecalho">
+              <h2 class="divida__contrato">Contrato {{ divida.contrato }}</h2>
+              <span class="divida__produto">{{ divida.produto }}</span>
+              <span class="divida__valor numero">{{ divida.valorTotalCentavos | centavos }}</span>
+            </div>
+
+            <div class="divida__meta">
+              <span>Vencimento original {{ data(divida.vencimentoOriginal) }}</span>
+              <span>{{ divida.diasAtraso }} dias em aberto</span>
+              <span>Até {{ divida.prazoMaximo }}x</span>
+            </div>
+
+            <div class="linha-acoes">
+              <a
+                class="botao botao--primario"
+                [routerLink]="['/simulacao', divida.id]"
+                [attr.aria-label]="'Renegociar o contrato ' + divida.contrato"
+              >
+                Renegociar
+              </a>
+              <a
+                class="botao botao--texto"
+                [routerLink]="['/contrato', divida.id]"
+                [attr.aria-label]="'Ver a composição do valor do contrato ' + divida.contrato"
+              >
+                Ver composição do valor
+              </a>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</main>

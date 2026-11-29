@@ -1,0 +1,94 @@
+<main class="conteudo pilha-larga" id="conteudo">
+  <div class="cabecalho-pagina">
+    <h1>Componentes e estados</h1>
+    <p class="cabecalho-pagina__apoio">
+      Página de referência: os três estados que toda chamada da API tem na tela, o money-input e os
+      pipes.
+    </p>
+  </div>
+
+  <section class="pilha">
+    <h2>money-input</h2>
+    <p>
+      Campo de dinheiro com <code>ControlValueAccessor</code>. O valor do formulário é sempre
+      inteiro em centavos; a máscara é só apresentação. Digite da direita para a esquerda, cole "R$
+      1.234,56" e apague tudo para ver o valor virar <code>null</code> em vez de zero.
+    </p>
+
+    <div class="card pilha">
+      <div class="campo">
+        <label class="campo__rotulo" for="valor-exemplo">Valor a renegociar</label>
+        <app-money-input campoId="valor-exemplo" descritoPor="valor-dica" [formControl]="valor" />
+        <p class="campo__dica" id="valor-dica">Aceita texto colado com qualquer pontuação.</p>
+      </div>
+
+      <dl class="resumo">
+        <div class="resumo__linha">
+          <dt class="resumo__rotulo">Valor no formulário</dt>
+          <dd class="resumo__valor tabular">
+            @if (ehNulo()) {
+              null
+            } @else {
+              {{ valorAtual() }} centavos
+            }
+          </dd>
+        </div>
+        <div class="resumo__linha">
+          <dt class="resumo__rotulo">Pipe centavos</dt>
+          <dd class="resumo__valor numero">{{ valorAtual() | centavos }}</dd>
+        </div>
+        <div class="resumo__linha">
+          <dt class="resumo__rotulo">Pipe cnpj</dt>
+          <dd class="resumo__valor numero">{{ cnpjExemplo | cnpj }}</dd>
+        </div>
+      </dl>
+
+      <div class="linha-acoes">
+        <button class="botao botao--secundario" type="button" (click)="desabilitar()">
+          {{ valor.disabled ? 'Habilitar o campo' : 'Desabilitar o campo' }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pilha">
+    <h2>Carregando</h2>
+    <p>
+      Skeleton no formato do conteúdo que vai chegar, nunca um spinner no meio da tela. O container
+      recebe <code>aria-busy</code> enquanto carrega.
+    </p>
+    <app-esqueleto formato="lista" [quantidade]="2" />
+  </section>
+
+  <section class="pilha">
+    <h2>Vazio</h2>
+    <p>Sem itens para mostrar: explica o motivo e oferece o próximo passo.</p>
+    <app-estado-vazio
+      titulo="Nenhum contrato em aberto"
+      texto="No momento não encontramos contratos disponíveis para renegociar neste CNPJ."
+      acaoRotulo="Ver contratos"
+      acaoRota="/contratos"
+    />
+  </section>
+
+  <section class="pilha">
+    <h2>Erro</h2>
+    <p>
+      Falha na chamada: mensagem com <code>role="alert"</code> e botao que repete a mesma busca.
+    </p>
+    <app-estado-erro [erro]="erroExemplo" />
+  </section>
+
+  <section class="pilha">
+    <h2>Recomeçar a jornada</h2>
+    <p>
+      Limpa simulações, acordos e chaves de idempotência do backend simulado, devolvendo os quatro
+      contratos a lista.
+    </p>
+    <div class="linha-acoes">
+      <button class="botao botao--secundario" type="button" (click)="recomecar()">
+        Limpar dados da demonstração
+      </button>
+    </div>
+  </section>
+</main>

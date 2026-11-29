@@ -10,7 +10,7 @@
   'use strict';
 
   var EMPRESA = {
-    cnpj: '12345678000190',
+    cnpj: '12345678000195',
     razaoSocial: 'Marmoraria Vale Verde LTDA',
     nomeFantasia: 'Vale Verde'
   };

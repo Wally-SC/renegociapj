@@ -1,0 +1,86 @@
+<main class="tela-central" id="conteudo">
+  <div class="tela-central__caixa pilha">
+    <div class="cabecalho-pagina">
+      <h1>Vamos renegociar</h1>
+      <p class="cabecalho-pagina__apoio">
+        Informe o CNPJ da empresa e o código de acesso para ver as condições disponíveis.
+      </p>
+    </div>
+
+    @if (sessaoExpirada()) {
+      <div class="aviso aviso--destaque">
+        <p>Sua sessão expirou. Informe o CNPJ e o código novamente para continuar.</p>
+      </div>
+    }
+
+    <div class="card">
+      <form class="pilha" [formGroup]="formulario" (ngSubmit)="enviar()">
+        <div class="campo">
+          <label class="campo__rotulo" for="cnpj">CNPJ da empresa</label>
+          <input
+            class="campo__entrada numero"
+            id="cnpj"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="00.000.000/0000-00"
+            formControlName="cnpj"
+            aria-describedby="cnpj-dica cnpj-erro"
+            [attr.aria-invalid]="cnpj.touched && cnpj.invalid ? 'true' : null"
+            (input)="mascararCnpj($event)"
+          />
+          <p class="campo__dica" id="cnpj-dica">14 dígitos, com ou sem pontuação.</p>
+          <p class="campo__erro" id="cnpj-erro" aria-live="polite">
+            @if (cnpj.touched && cnpj.hasError('required')) {
+              Informe o CNPJ da empresa.
+            } @else if (cnpj.touched && cnpj.hasError('cnpj')) {
+              Este CNPJ não é válido. Confira os dígitos.
+            }
+          </p>
+        </div>
+
+        <div class="campo">
+          <label class="campo__rotulo" for="codigo">Código de acesso</label>
+          <input
+            class="campo__entrada numero"
+            id="codigo"
+            type="text"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="6"
+            placeholder="000000"
+            formControlName="codigo"
+            aria-describedby="codigo-dica codigo-erro"
+            [attr.aria-invalid]="codigo.touched && codigo.invalid ? 'true' : null"
+            (input)="somenteDigitos($event)"
+          />
+          <p class="campo__dica" id="codigo-dica">
+            6 dígitos. Nesta demonstração qualquer combinação numérica entra.
+          </p>
+          <p class="campo__erro" id="codigo-erro" aria-live="polite">
+            @if (codigo.touched && codigo.invalid) {
+              O código tem 6 dígitos.
+            }
+          </p>
+        </div>
+
+        @if (erro(); as falha) {
+          <div class="aviso aviso--atencao" role="alert">
+            <p>{{ falha.mensagem }}</p>
+          </div>
+        }
+
+        <button class="botao botao--primario botao--bloco" type="submit" [disabled]="enviando()">
+          {{ enviando() ? 'Entrando...' : 'Entrar' }}
+        </button>
+      </form>
+    </div>
+
+    <div class="aviso aviso--informativo">
+      <p>
+        Projeto de portfólio. Os dados são fictícios e nada aqui representa uma instituição real.
+        Use o CNPJ 12.345.678/0001-95.
+      </p>
+    </div>
+  </div>
+</main>

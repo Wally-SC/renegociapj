@@ -3,12 +3,12 @@ const Formato = require('../prototipo/js/formato.js');
 
 describe('formatarCnpj', () => {
   it('formata os 14 digitos', () => {
-    expect(Formato.formatarCnpj('12345678000190')).toBe('12.345.678/0001-90');
+    expect(Formato.formatarCnpj('12345678000195')).toBe('12.345.678/0001-95');
   });
 
   it('ignora o que nao e digito, inclusive em texto colado', () => {
-    expect(Formato.formatarCnpj(' 12.345.678/0001-90 ')).toBe('12.345.678/0001-90');
-    expect(Formato.formatarCnpj('CNPJ: 12345678000190!')).toBe('12.345.678/0001-90');
+    expect(Formato.formatarCnpj(' 12.345.678/0001-95 ')).toBe('12.345.678/0001-95');
+    expect(Formato.formatarCnpj('CNPJ: 12345678000195!')).toBe('12.345.678/0001-95');
   });
 
   it('formata entradas parciais durante a digitacao', () => {
@@ -23,13 +23,13 @@ describe('formatarCnpj', () => {
   });
 
   it('descarta digitos acima de 14', () => {
-    expect(Formato.formatarCnpj('123456780001909999')).toBe('12.345.678/0001-90');
+    expect(Formato.formatarCnpj('123456780001959999')).toBe('12.345.678/0001-95');
   });
 });
 
 describe('validacoes de entrada', () => {
   it('exige 14 digitos no CNPJ', () => {
-    expect(Formato.cnpjTemTamanhoValido('12.345.678/0001-90')).toBe(true);
+    expect(Formato.cnpjTemTamanhoValido('12.345.678/0001-95')).toBe(true);
     expect(Formato.cnpjTemTamanhoValido('1234567800019')).toBe(false);
   });
 

@@ -26,3 +26,7 @@ Thumbs.db
 # logs
 *.log
 npm-debug.log*
+
+# Angular (frontend)
+out-tsc/
+.angular/

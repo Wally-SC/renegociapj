@@ -52,7 +52,7 @@ O contrato completo da API está em [`docs/api.md`](docs/api.md).
 
 ```
 prototipo/   protótipo em HTML, CSS e JS puros (Etapa 1)
-frontend/    aplicação Angular (Etapa 2)
+frontend/    aplicação Angular 20 (Etapa 2)
 backend/     Lambda Python e template SAM (Etapa 3)
 docs/        contrato da API e registro de uso de IA
 tests/       testes unitários das regras de dinheiro
@@ -68,7 +68,7 @@ npx serve prototipo
 python -m http.server 8000 --directory prototipo
 ```
 
-Lint, formatação e testes:
+Lint, formatação e testes do protótipo:
 
 ```bash
 npm install
@@ -77,6 +77,18 @@ npm run format    # Prettier em modo de verificação
 npm test          # Jest
 npm run verify    # os três em sequência
 ```
+
+### A aplicação Angular
+
+```bash
+cd frontend
+npm install
+npm start         # http://localhost:4200
+npm run verify    # lint + format + testes + build
+```
+
+Entre com o CNPJ **12.345.678/0001-95** e qualquer código de 6 dígitos.
+Detalhes da arquitetura em [`frontend/README.md`](frontend/README.md).
 
 ### Vendo os três estados de tela
 
@@ -103,12 +115,13 @@ parâmetro na URL:
 
 ## Etapas
 
-- [ ] **Etapa 1 — Base.** Telas em HTML, CSS e JS puros, responsivas, e
-      `docs/api.md` com os contratos — prontos. Falta publicar no GitHub
-      Pages e conferir no navegador a responsividade e a navegação por Tab.
-- [ ] **Etapa 2 — Angular.** Componentes, rotas com lazy loading, services
-      sobre mock local, `AuthGuard`, `HttpInterceptor`, `money-input` com
-      `ControlValueAccessor`, pipes `cnpj` e `centavos`.
+- [x] **Etapa 1 — Base.** Telas em HTML, CSS e JS puros, responsivas,
+      `docs/api.md` com os contratos e publicação no GitHub Pages.
+- [x] **Etapa 2 — Angular.** Angular 20 em `frontend/`: componentes
+      standalone com signals, uma rota lazy por feature, backend simulado
+      como `HttpInterceptor`, `AuthGuard`, interceptor de token com
+      tratamento de `401`, `money-input` com `ControlValueAccessor`, pipes
+      `cnpj` e `centavos`. 60 testes no Jest, ESLint sem `any`.
 - [ ] **Etapa 3 — Backend.** Lambda com os 7 endpoints, DynamoDB, SAM,
       Function URL com CORS restrito ao domínio do Pages.
 - [ ] **Etapa 4 — Qualidade e publicação.** Jest e Cypress, CI no GitHub

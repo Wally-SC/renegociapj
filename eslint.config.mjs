@@ -7,7 +7,8 @@
  */
 export default [
   {
-    ignores: ['node_modules/**', 'coverage/**', 'dist/**', '.aws-sam/**']
+    /* frontend/ tem a propria configuracao de ESLint (angular-eslint). */
+    ignores: ['node_modules/**', 'coverage/**', 'dist/**', '.aws-sam/**', 'frontend/**']
   },
   {
     files: ['prototipo/js/**/*.js'],

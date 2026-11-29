@@ -1,0 +1,71 @@
+<main class="conteudo" id="conteudo">
+  <div class="cabecalho-pagina">
+    <h1>Como chegamos a este valor</h1>
+    <p class="cabecalho-pagina__apoio">
+      Abertura de cada parcela que compõe o saldo atualizado do contrato.
+    </p>
+  </div>
+
+  <div aria-live="polite" [attr.aria-busy]="carga.carregando()">
+    @if (carga.carregando()) {
+      <app-esqueleto formato="cartao" [quantidade]="5" />
+    }
+
+    @if (carga.erro(); as falha) {
+      <app-estado-erro [erro]="falha" (tentarNovamente)="carregar()" />
+    }
+
+    @if (carga.dados(); as divida) {
+      <div class="card">
+        <div class="card__titulo">
+          <h2>Contrato {{ divida.contrato }}</h2>
+          <span class="etiqueta etiqueta--aberta">Em aberto</span>
+        </div>
+        <p class="cabecalho-pagina__apoio">{{ divida.produto }}</p>
+
+        <dl class="resumo">
+          <div class="resumo__linha">
+            <dt class="resumo__rotulo">Valor principal</dt>
+            <dd class="resumo__valor numero">
+              {{ divida.composicao.principalCentavos | centavos }}
+            </dd>
+          </div>
+          <div class="resumo__linha">
+            <dt class="resumo__rotulo">Multa</dt>
+            <dd class="resumo__valor numero">{{ divida.composicao.multaCentavos | centavos }}</dd>
+          </div>
+          <div class="resumo__linha">
+            <dt class="resumo__rotulo">Juros de mora</dt>
+            <dd class="resumo__valor numero">
+              {{ divida.composicao.jurosMoraCentavos | centavos }}
+            </dd>
+          </div>
+          <div class="resumo__linha">
+            <dt class="resumo__rotulo">Encargos</dt>
+            <dd class="resumo__valor numero">
+              {{ divida.composicao.encargosCentavos | centavos }}
+            </dd>
+          </div>
+          <div class="resumo__linha resumo__linha--total">
+            <dt class="resumo__rotulo">Total atualizado</dt>
+            <dd class="resumo__valor numero">{{ divida.valorTotalCentavos | centavos }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="aviso aviso--informativo">
+        <p>
+          Em aberto desde {{ data(divida.vencimentoOriginal) }} ({{ divida.diasAtraso }} dias). O
+          prazo máximo para este contrato é {{ divida.prazoMaximo }}x.
+        </p>
+      </div>
+
+      <div class="linha-acoes">
+        <a class="botao botao--primario" [routerLink]="['/simulacao', divida.id]">
+          Simular condições
+        </a>
+        <a class="botao botao--texto" routerLink="/contratos">Voltar aos contratos</a>
+      </div>
+    }
+  </div>
+</main>

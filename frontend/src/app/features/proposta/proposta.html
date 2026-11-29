@@ -1,0 +1,144 @@
+<main class="conteudo" id="conteudo">
+  <div class="cabecalho-pagina">
+    <h1>Confira e aceite</h1>
+    <p class="cabecalho-pagina__apoio">Esta proposta vale por 30 minutos a partir da simulacao.</p>
+  </div>
+
+  <div aria-live="polite" [attr.aria-busy]="carga.carregando()">
+    @if (carga.carregando()) {
+      <app-esqueleto formato="cartao" [quantidade]="6" />
+    }
+
+    @if (carga.erro(); as falha) {
+      <app-estado-erro [erro]="falha" (tentarNovamente)="carregar()" />
+    }
+
+    @if (carga.dados(); as simulacao) {
+      @if (opcao(); as condicao) {
+        <div class="grade-duas">
+          <div class="pilha">
+            <div class="card">
+              <div class="card__titulo">
+                <h2>Resumo da proposta</h2>
+                <span class="card__rotulo">Contrato {{ simulacao.contrato }}</span>
+              </div>
+
+              <dl class="resumo">
+                <div class="resumo__linha">
+                  <dt class="resumo__rotulo">Total atualizado</dt>
+                  <dd class="resumo__valor numero">
+                    {{ simulacao.valorTotalCentavos | centavos }}
+                  </dd>
+                </div>
+                <div class="resumo__linha">
+                  <dt class="resumo__rotulo">Desconto de {{ condicao.percentualDesconto }}%</dt>
+                  <dd class="resumo__valor numero resumo__valor--desconto">
+                    - {{ condicao.descontoCentavos | centavos }}
+                  </dd>
+                </div>
+                <div class="resumo__linha">
+                  <dt class="resumo__rotulo">Parcelamento</dt>
+                  <dd class="resumo__valor tabular">
+                    @if (condicao.qtdParcelas === 1) {
+                      Pagamento único
+                    } @else {
+                      {{ condicao.qtdParcelas }}x de {{ condicao.valorParcelaCentavos | centavos }}
+                    }
+                  </dd>
+                </div>
+                <div class="resumo__linha resumo__linha--total">
+                  <dt class="resumo__rotulo">Total a pagar</dt>
+                  <dd class="resumo__valor numero">
+                    {{ condicao.totalComDescontoCentavos | centavos }}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="tabela-envolto">
+              <table class="tabela">
+                <caption>
+                  Valor de cada parcela. As datas de vencimento saem no acordo: a primeira em 5 dias
+                  úteis e as demais no mesmo dia dos meses seguintes.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Parcela</th>
+                    <th scope="col" data-numerico>Valor</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (valor of parcelas(); track $index) {
+                    <tr>
+                      <th scope="row">{{ $index + 1 }}ª</th>
+                      <td class="numero" data-numerico>{{ valor | centavos }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+
+            <p class="campo__dica tabular">
+              Soma das parcelas: {{ somaParcelas() | centavos }} — igual ao total a pagar.
+            </p>
+          </div>
+
+          <div class="card">
+            <h2>Aceitar e fechar</h2>
+            <p class="cabecalho-pagina__apoio">
+              Ao aceitar, geramos o acordo e a primeira parcela em seu nome.
+            </p>
+
+            <form class="pilha" (submit)="fechar(simulacao, $event)">
+              <div class="campo">
+                <div class="linha-acoes">
+                  <input
+                    id="aceite"
+                    type="checkbox"
+                    aria-describedby="aceite-erro"
+                    [checked]="aceito()"
+                    [attr.aria-invalid]="erroAceite() ? 'true' : null"
+                    (change)="aceito.set($any($event.target).checked)"
+                  />
+                  <label class="campo__rotulo" for="aceite">
+                    Li e concordo com as condições desta proposta
+                  </label>
+                </div>
+                <p class="campo__erro" id="aceite-erro" aria-live="polite">{{ erroAceite() }}</p>
+              </div>
+
+              @if (erroFechamento(); as falha) {
+                <div class="aviso aviso--atencao" role="alert">
+                  <p>{{ falha.mensagem }}</p>
+                </div>
+              }
+
+              <button
+                class="botao botao--primario botao--bloco"
+                type="submit"
+                [disabled]="fechando()"
+              >
+                {{ fechando() ? 'Fechando acordo...' : 'Aceitar proposta' }}
+              </button>
+
+              <a class="botao botao--texto" [routerLink]="['/simulacao', simulacao.dividaId]">
+                Trocar o prazo
+              </a>
+            </form>
+          </div>
+        </div>
+      } @else {
+        <div class="estado" role="alert">
+          <h2 class="estado__titulo">Este prazo não está mais disponível</h2>
+          <p class="estado__texto">
+            A condição escolhida não está entre as opções desta simulacao. Refaça a simulação para
+            ver os prazos válidos.
+          </p>
+          <a class="botao botao--secundario" [routerLink]="['/simulacao', simulacao.dividaId]">
+            Refazer a simulação
+          </a>
+        </div>
+      }
+    }
+  </div>
+</main>

@@ -191,7 +191,187 @@ no Pages.
 
 ## Etapa 2 — Angular
 
-_(a preencher)_
+### ⚠️ `(ngSubmit)` num `<form>` sem FormsModule: o aceite nunca disparava
+
+- **Ferramenta:** Claude Opus 5 (Claude Code), geração de
+  `features/proposta/proposta.html` e `.ts`.
+- **Gerado:** o formulário de aceite da proposta usava
+  `<form (ngSubmit)="fechar(simulacao)">`, igual aos outros formulários do
+  projeto.
+- **Corrigido (por quem, e por quê):** pelo Claude, depois que o teste de
+  jornada em navegador falhou em "bloqueia sem marcar o aceite". O componente
+  `Proposta` não importa `FormsModule` nem `ReactiveFormsModule` — sem a
+  diretiva `NgForm` aplicada ao `<form>`, `ngSubmit` não existe, e o Angular
+  trata a ligação como um evento de DOM chamado "ngSubmit", que nunca é
+  emitido. O botão "Aceitar proposta" simplesmente não fazia nada, **sem erro
+  no console e sem erro de compilação**: `strictTemplates` não reclama de
+  binding de evento desconhecido. Trocado por `(submit)` nativo com
+  `preventDefault()`. Os outros formulários estavam certos: a entrada usa
+  `[formGroup]` (ReactiveFormsModule) e a simulação importa `FormsModule`.
+- **Por que isso é o tipo de bug que escapa:** lint passou, build passou,
+  os 60 testes unitários passaram. Só a jornada em navegador pegou. É o
+  argumento concreto para o Cypress da Etapa 4.
+- **Tempo (estimativa):** ~15 min entre o sintoma e a causa.
+- **Revisão de WaLLY:**
+
+### ⚠️ CNPJ da demonstração tinha dígito verificador inválido
+
+- **Ferramenta:** Claude Opus 5.
+- **Gerado:** na Etapa 1 o Claude inventou o CNPJ fictício
+  `12.345.678/0001-90` e usou no mock, no `api.md` e nos testes.
+- **Corrigido (por quem, e por quê):** pelo Claude, ao conferir o algoritmo do
+  dígito verificador antes de implementar a validação de CNPJ na Etapa 2: os
+  DVs corretos para aquela base são **95**, não 90. Enquanto o mock era texto
+  estático não fazia diferença; com a validação ligada, o CNPJ da própria
+  demonstração seria rejeitado no login. Trocado para
+  `12.345.678/0001-95` no mock, no contrato e nos testes, e o teste de
+  validação agora usa o `-90` como caso **inválido**.
+- **Tempo (estimativa):** ~10 min, incluindo a conferência do cálculo.
+- **Revisão de WaLLY:**
+
+### ⚠️ Interface em português sem acentuação nenhuma
+
+- **Ferramenta:** Claude Opus 5.
+- **Gerado:** todos os templates e mensagens saíram sem acento ("condicao",
+  "Voce", "nao", "codigo"), porque a geração foi feita por heredoc de shell e
+  o Claude evitou caracteres acentuados por precaução.
+- **Corrigido (por quem, e por quê):** pelo Claude, ao olhar a primeira
+  captura de tela. Num portfólio em português isso é a primeira coisa que um
+  avaliador nota. A correção foi feita por script, só nos nós de texto do
+  HTML e em literais de interface no TypeScript — e **quebrou o build na
+  primeira tentativa**: o script também acentuou os identificadores dentro de
+  `@if (carga.dados(); as simulacao)`, porque a proteção de `{{ ... }}` não
+  cobria os blocos de controle de fluxo. `NG5002: "as" expression must be a
+valid JavaScript identifier`. Os três pontos quebrados foram localizados por
+  `grep` e revertidos por um segundo script.
+- **Tempo (estimativa):** ~25 min, dos quais 10 consertando o próprio
+  conserto.
+- **Revisão de WaLLY:**
+
+### ⚠️ Alvos de toque menores que 44px no celular
+
+- **Ferramenta:** Claude Opus 5, script de verificação visual em Chrome
+  headless.
+- **Gerado:** `.botao--texto` com 36px e o botão "Sair" do cabeçalho com 32px
+  de altura.
+- **Corrigido (por quem, e por quê):** pelo Claude. 44px é o mínimo
+  recomendado para toque; abaixo disso o dedo erra. Resolvido com
+  `@media (pointer: coarse)`, para não engordar o cabeçalho no desktop. O
+  próprio teste também estava errado: media query de ponteiro só liga quando
+  o navegador emula toque, então o `setViewport` passou a usar
+  `isMobile: true, hasTouch: true` — sem isso o teste "passaria" sem testar
+  nada.
+- **Tempo (estimativa):** ~12 min.
+- **Revisão de WaLLY:**
+
+### npm falhando em silêncio no diretório de trabalho
+
+- **Ferramenta:** npm 10 sobre o sistema de arquivos montado do ambiente.
+- **Gerado:** `npm install` no diretório de trabalho montado rodou por
+  dezenas de minutos (o `ps` mostrou 19:54 de ELAPSED numa checagem e ainda
+  continuou) e terminou sem erro visível **sem ter aplicado nada**: o
+  `package.json` continuava com Karma e `node_modules/.bin` estava vazio.
+- **Corrigido (por quem, e por quê):** pelo Claude, movendo o projeto para
+  disco local, onde a mesma instalação levou segundos. Duas lições, e a
+  segunda é sobre o próprio Claude: (1) a causa provável é o sistema de
+  arquivos montado não suportar bem as renomeações atômicas do npm —
+  provável, não comprovado; (2) o comando tinha sido escrito como
+  `npm install … | tail -8; echo "exit=$?"`, então o `exit=0` impresso era do
+  `tail`, não do npm. O que pegou o problema foi conferir o `package.json`
+  depois, e nem era o código de saída certo que estava sendo olhado.
+- **Tempo (estimativa):** meia hora longa perdida.
+- **Revisão de WaLLY:**
+
+### Escolha de versão: Angular 20 em vez de 17
+
+- **Ferramenta:** Claude Opus 5, consultando `npm view` em vez da memória.
+- **Gerado:** o prompt pedia "Angular 17+". A verificação mostrou que o
+  `jest-preset-angular` atual exige `@angular/core >=20 <23`; com Angular 17
+  seria preciso usar uma versão antiga do preset. Angular 20 aceita Node
+  `^20.19 || ^22.12 || >=24` e atende o "17+".
+- **Corrigido (por quem, e por quê):** nada a corrigir — a decisão foi
+  trazida a mim e aprovada antes de criar o projeto. O método funcionou para
+  Angular, Node e Jest, lidos do registro npm em vez de afirmados de memória.
+  Não funcionou para tudo: veja a entrada seguinte, onde dependências
+  entraram sem o mesmo cuidado.
+- **Tempo (estimativa):** ~5 min de consulta.
+- **Revisão de WaLLY:**
+
+### Backend simulado como HttpInterceptor
+
+- **Ferramenta:** Claude Opus 5.
+- **Gerado:** `core/mock/mock-backend.interceptor.ts` respondendo os 7
+  endpoints com os status e o envelope de erro do `api.md`, incluindo 403,
+  410, `Idempotency-Key` e validação do prazo contra a simulação salva.
+- **Corrigido (por quem, e por quê):** nada. A decisão de arquitetura que vale
+  registrar: um service devolvendo array seria mais simples, mas o
+  `AuthGuard`, a injeção do Bearer e o tratamento de 401 nunca executariam no
+  desenvolvimento — ficariam sem exercício até a Etapa 3. Como interceptor, a
+  troca para a Lambda é tirar um provider e mudar uma constante.
+- **Tempo (estimativa):** ~35 min contra ~2 h.
+- **Revisão de WaLLY:**
+
+### Componentes não recalculam dinheiro
+
+- **Ferramenta:** Claude Opus 5.
+- **Gerado:** as telas renderizam as `opcoes` que `POST /simulacoes` devolveu.
+  `parcelasDaOpcao()` reconstrói a lista de parcelas a partir dos dois valores
+  da resposta (primeira e demais), em vez de refazer a divisão.
+- **Corrigido (por quem, e por quê):** nada, mas é a regra 5 aplicada ao
+  frontend: se a tela recalculasse, haveria duas fontes de verdade e elas
+  divergiriam no dia em que a tabela de desconto mudasse. O protótipo da
+  Etapa 1 calculava no cliente porque não havia backend; esse pedaço
+  deliberadamente **não** foi portado.
+- **Tempo (estimativa):** ~10 min de decisão.
+- **Revisão de WaLLY:**
+
+### ⚠️ Dependências instaladas sem conferir a faixa de versão
+
+- **Ferramenta:** Claude Opus 5.
+- **Gerado:** `@eslint/js@^10` foi instalado ao lado de `eslint@^9`. O npm
+  resolveu para 10.0.1, cujo peer é `eslint ^10` — conflito latente que não
+  quebrou nada na hora.
+- **Corrigido (por quem, e por quê):** pelo Claude, quando a instalação
+  seguinte falhou com `ERESOLVE / Conflicting peer dependency:
+eslint@10.16.0` e apontou o culpado. Repinado para `@eslint/js@^9`. Na
+  mesma leva faltou `jest-environment-jsdom`, que o Jest não entrega junto
+  desde a versão 28 — o Jest recusou rodar com "Test environment
+  jest-environment-jsdom cannot be found". As duas são o contraponto honesto
+  à entrada anterior: a compatibilidade do Angular foi conferida no registro
+  npm, a das ferramentas de teste não foi.
+- **Tempo (estimativa):** ~10 min entre os dois tropeços.
+- **Revisão de WaLLY:**
+
+### ⚠️ Asserção que passava com a tela errada
+
+- **Ferramenta:** Claude Opus 5, script de jornada em navegador.
+- **Gerado:** a asserção "CNPJ formatado no topo" procurava
+  `12.345.678/0001-95` no texto da página. Numa execução em que o login nem
+  tinha acontecido, ela **passou mesmo assim** — a tela de entrada mostra
+  esse CNPJ na caixa de instruções.
+- **Corrigido (por quem, e por quê):** pelo Claude, ao notar que ela passava
+  enquanto as vizinhas falhavam. Quem denunciou foi a asserção de rota
+  (`pagina.url().endsWith('/contratos')`), que estava no mesmo bloco e
+  falhou — asserção de texto é frouxa, asserção de rota não. Falso positivo
+  em teste é pior que teste faltando: dá confiança sem cobertura.
+- **Tempo (estimativa):** ~8 min.
+- **Revisão de WaLLY:**
+
+### Verificação da etapa
+
+- **Ferramenta:** Claude Opus 5 — Jest, ESLint, Prettier, `ng build` e dois
+  scripts em Chrome headless (jornada e checagem visual).
+- **Gerado:** 60 testes Jest (regras de dinheiro, máscaras, os 7 endpoints
+  pelo HttpClient e teste de componente do money-input), 36 asserções no
+  script de jornada em navegador e outras 11 no script de checagem visual
+  (responsividade em 375/768/1280, anel de foco, navegação por Tab e alvos
+  de toque).
+- **Corrigido (por quem, e por quê):** além dos bugs acima, o primeiro
+  verificador tentou rodar o bundle em jsdom e não funcionou: o Angular 20
+  emite `<script type="module">` e o jsdom não executa módulos ES. Trocado por
+  Chrome headless, que já estava disponível no ambiente.
+- **Tempo (estimativa):** ~50 min.
+- **Revisão de WaLLY:**
 
 ## Etapa 3 — Backend
 

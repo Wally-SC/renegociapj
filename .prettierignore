@@ -1,3 +1,6 @@
 node_modules/
 coverage/
 dist/
+
+# O frontend Angular tem o proprio Prettier e o proprio ESLint.
+frontend/

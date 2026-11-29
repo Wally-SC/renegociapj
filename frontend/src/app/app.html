@@ -1,0 +1,14 @@
+<a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+<app-topo />
+@if (etapa(); as etapaAtual) {
+  <app-trilha [atual]="etapaAtual" />
+}
+
+<router-outlet />
+
+<footer class="rodape">
+  <div class="rodape__interno">
+    <p>RenegociaPJ — projeto de portfólio com dados fictícios.</p>
+  </div>
+</footer>
