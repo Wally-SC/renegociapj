@@ -7,7 +7,7 @@ aceita uma proposta e acompanha o acordo.
 Projeto de portfólio. **Todos os dados são fictícios** e nada aqui representa
 uma instituição financeira real.
 
-🔗 **Demonstração:** <!-- preencher com a URL do GitHub Pages após o primeiro deploy -->
+🔗 **Demonstração:** <https://wally-sc.github.io/renegociapj/>
 
 ## A jornada
 
