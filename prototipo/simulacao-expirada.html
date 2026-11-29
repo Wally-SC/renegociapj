@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulacao expirada — RenegociaPJ</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/componentes.css" />
+  </head>
+  <body data-pagina="simulacao-expirada">
+    <a class="pular-link" href="#conteudo">Pular para o conteudo</a>
+    <div data-cabecalho></div>
+
+    <main class="tela-central" id="conteudo">
+      <div class="tela-central__caixa pilha">
+        <div class="card pilha" role="alert">
+          <span class="card__rotulo">SIMULACAO_EXPIRADA</span>
+          <h1>Esta proposta passou da validade</h1>
+          <p>
+            As condicoes de uma simulacao valem por 30 minutos, porque desconto e saldo mudam com o
+            tempo. Nada foi registrado no seu nome.
+          </p>
+          <p>Vamos refazer: leva menos de um minuto e os valores voltam atualizados.</p>
+          <a class="botao botao--primario botao--bloco" data-refazer href="dividas.html">
+            Simular de novo
+          </a>
+          <a class="botao botao--texto" href="dividas.html">Voltar aos contratos</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/formato.js"></script>
+    <script src="js/dinheiro.js"></script>
+    <script src="js/mock.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

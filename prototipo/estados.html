@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Estados de tela — RenegociaPJ</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/componentes.css" />
+  </head>
+  <body data-pagina="estados">
+    <a class="pular-link" href="#conteudo">Pular para o conteudo</a>
+    <div data-cabecalho></div>
+
+    <main class="conteudo pilha-larga" id="conteudo">
+      <div class="cabecalho-pagina">
+        <h1>Os tres estados de cada chamada</h1>
+        <p class="cabecalho-pagina__apoio">
+          Pagina de referencia da Etapa 1. Toda tela que depende da API usa estes tres estados; aqui
+          eles aparecem lado a lado para conferencia.
+        </p>
+      </div>
+
+      <section class="pilha">
+        <h2>Carregando</h2>
+        <p>
+          Skeleton no formato do conteudo que vai chegar, nunca um spinner no meio da tela. O
+          container recebe <code>aria-busy</code> enquanto carrega.
+        </p>
+        <div data-exemplo-esqueleto></div>
+      </section>
+
+      <section class="pilha">
+        <h2>Vazio</h2>
+        <p>Sem itens para mostrar: explica o motivo e oferece o proximo passo.</p>
+        <div data-exemplo-vazio></div>
+      </section>
+
+      <section class="pilha">
+        <h2>Erro</h2>
+        <p>
+          Falha na chamada: mensagem com <code>role="alert"</code> e botao de tentar novamente que
+          repete a mesma busca.
+        </p>
+        <div data-exemplo-erro></div>
+      </section>
+
+      <section class="pilha">
+        <h2>Como ver cada estado na jornada</h2>
+        <ul>
+          <li><a href="dividas.html?estado=erro">dividas.html?estado=erro</a> — forca a falha.</li>
+          <li>
+            <a href="dividas.html?estado=vazio">dividas.html?estado=vazio</a> — resposta sem itens.
+          </li>
+          <li>
+            <a href="simulacao.html?divida=div-001&amp;ttl=0"
+              >simulacao.html?divida=div-001&amp;ttl=0</a
+            >
+            — cria a simulacao ja expirada e cai na tela de SIMULACAO_EXPIRADA ao avancar.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="rodape__interno">
+        <p>RenegociaPJ — projeto de portfolio com dados ficticios.</p>
+      </div>
+    </footer>
+
+    <script src="js/formato.js"></script>
+    <script src="js/dinheiro.js"></script>
+    <script src="js/mock.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

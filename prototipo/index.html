@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Entrar — RenegociaPJ</title>
+    <meta
+      name="description"
+      content="Consulte seus contratos em aberto e monte uma proposta de renegociacao para a sua empresa."
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/componentes.css" />
+  </head>
+  <body data-pagina="entrada">
+    <a class="pular-link" href="#conteudo">Pular para o conteudo</a>
+    <div data-cabecalho></div>
+
+    <main class="tela-central" id="conteudo">
+      <div class="tela-central__caixa pilha">
+        <div class="cabecalho-pagina">
+          <h1>Vamos renegociar</h1>
+          <p class="cabecalho-pagina__apoio">
+            Informe o CNPJ da empresa e o codigo de acesso para ver as condicoes disponiveis.
+          </p>
+        </div>
+
+        <div data-aviso-sessao></div>
+
+        <div class="card">
+          <form class="pilha" data-formulario-entrada novalidate>
+            <div class="campo">
+              <label class="campo__rotulo" for="cnpj">CNPJ da empresa</label>
+              <input
+                class="campo__entrada numero"
+                id="cnpj"
+                name="cnpj"
+                type="text"
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="00.000.000/0000-00"
+                aria-describedby="cnpj-dica cnpj-erro"
+              />
+              <p class="campo__dica" id="cnpj-dica">14 digitos, com ou sem pontuacao.</p>
+              <p class="campo__erro" id="cnpj-erro" aria-live="polite"></p>
+            </div>
+
+            <div class="campo">
+              <label class="campo__rotulo" for="codigo">Codigo de acesso</label>
+              <input
+                class="campo__entrada numero"
+                id="codigo"
+                name="codigo"
+                type="text"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="6"
+                placeholder="000000"
+                aria-describedby="codigo-dica codigo-erro"
+              />
+              <p class="campo__dica" id="codigo-dica">
+                6 digitos. Nesta demonstracao qualquer combinacao numerica entra.
+              </p>
+              <p class="campo__erro" id="codigo-erro" aria-live="polite"></p>
+            </div>
+
+            <button class="botao botao--primario botao--bloco" type="submit">Entrar</button>
+          </form>
+        </div>
+
+        <div class="aviso aviso--informativo">
+          <p>
+            Projeto de portfolio. Os dados sao ficticios e nada aqui representa uma instituicao
+            real.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/formato.js"></script>
+    <script src="js/dinheiro.js"></script>
+    <script src="js/mock.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

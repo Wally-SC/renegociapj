@@ -1,0 +1,28 @@
+# dependencias
+node_modules/
+
+# saidas de build e testes
+dist/
+coverage/
+.angular/
+cypress/screenshots/
+cypress/videos/
+
+# backend (Etapa 3)
+.aws-sam/
+__pycache__/
+*.pyc
+.venv/
+samconfig.toml
+
+# ambiente e editor
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# logs
+*.log
+npm-debug.log*
